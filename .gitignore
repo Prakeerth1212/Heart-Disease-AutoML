@@ -1,0 +1,19 @@
+R-4.5.2/
+
+# Large H2O model files
+models/GBM_*
+models/DRF_*
+models/XRT_*
+models/DeepLearning_*
+
+# Temp files
+*.Rhistory
+*.RData
+*.Ruserdata
+RStudio/
+
+R-4.5.2/
+
+*.exe
+
+*.dll

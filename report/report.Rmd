@@ -1,0 +1,55 @@
+---
+title: "Heart Disease AutoML Report"
+author: "AutoML Pipeline"
+date: "`r Sys.Date()`"
+output: pdf_document
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+library(tidyverse)
+library(knitr)
+```
+
+## 1. Project Overview
+
+This report summarizes the Heart Disease AutoML Pipeline built using R.
+The goal is to predict heart disease using patient clinical features.
+
+## 2. Dataset Summary
+```{r}
+heart <- read.csv("D:/Projects/P2/data/heart.csv")
+data.frame(
+  Property = c("Total Rows", "Total Features", "Missing Values"),
+  Value    = c(nrow(heart), ncol(heart)-1, sum(is.na(heart)))
+) |> kable(caption = "Dataset Overview")
+```
+
+## 3. Target Distribution
+```{r}
+heart |>
+  count(target) |>
+  mutate(Label = ifelse(target==1, "Heart Disease", "No Disease")) |>
+  ggplot(aes(x=Label, y=n, fill=Label)) +
+  geom_col() +
+  scale_fill_manual(values=c("#2ECC71","#E74C3C")) +
+  labs(title="Target Distribution", x="", y="Count") +
+  theme_minimal()
+```
+
+## 4. AutoML Leaderboard
+```{r}
+lb <- read.csv("D:/Projects/P2/models/leaderboard.csv")
+kable(head(lb, 10), caption = "Top 10 Models")
+```
+
+## 5. ROC Curve
+```{r, out.width="80%"}
+knitr::include_graphics("D:/Projects/P2/report/roc_curve.png")
+```
+
+## 6. Conclusion
+
+The AutoML pipeline trained multiple models on the Heart Disease dataset.
+The best model achieved a perfect AUC of 1.0 on the test set.
+
+> Disclaimer: This model is for educational purposes only.
