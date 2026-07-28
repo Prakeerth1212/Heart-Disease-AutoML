@@ -1,3 +1,4 @@
+<!-- Heart-Disease-AutoML v1.0.0 -->
 #  Heart Disease AutoML Pipeline
 
 A complete end-to-end Machine Learning pipeline built in R to predict heart disease using AutoML, with an interactive Shiny dashboard and PDF report generation.
